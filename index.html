@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RecallRocket - MemoryMint Marathon</title>
+<link rel="stylesheet" href="style.css">
+
+<script defer src="js/storage.js"></script>
+<script defer src="js/scheduler.js"></script>
+<script defer src="js/csv.js"></script>
+<script defer src="js/app.js"></script>
+</head>
+
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#">🚀 RecallRocket</a>
+  <span>MemoryMint Marathon</span>
+  <button id="exportBtn" class="btn">Export CSV</button>
+</header>
+
+<main class="container">
+
+<section class="hero">
+  <div>
+    <p>YOUR PERSONAL REVISION SPACE</p>
+    <h1>Make memory last longer.</h1>
+    <p>Learn actively. Review at the right time.</p>
+  </div>
+  <div class="hero-icon">🧠</div>
+</section>
+
+<section class="stats-grid">
+  <article class="stat-card">
+    <span>Due today</span>
+    <strong id="dueCount">0</strong>
+  </article>
+  <article class="stat-card">
+    <span>Study streak</span>
+    <strong id="streakCount">0 🔥</strong>
+  </article>
+  <article class="stat-card">
+    <span>Cards reviewed</span>
+    <strong id="reviewedCount">0</strong>
+  </article>
+  <article class="stat-card">
+    <span>My decks</span>
+    <strong id="deckCount">0</strong>
+  </article>
+</section>
+
+<nav class="tabs">
+  <button class="tab active" data-view="decks">My Decks</button>
+  <button class="tab" data-view="review">Review</button>
+  <button class="tab" data-view="progress">Progress</button>
+</nav>
+
+<section id="decksView" class="view">
+
+  <div class="section-heading">
+    <h2>My Decks</h2>
+    <button id="newDeckBtn" class="btn">+ Create deck</button>
+  </div>
+
+  <form id="deckForm" class="inline-form hidden">
+    <input id="deckName" maxlength="50"
+           placeholder="Enter deck name" required>
+    <button class="btn">Save deck</button>
+    <button id="cancelDeckBtn" type="button">Cancel</button>
+  </form>
+
+  <div id="deckList" class="deck-grid"></div>
+
+  <div class="panel">
+    <h3>Import Flashcards</h3>
+    <p>CSV columns: deck,question,answer</p>
+    <input id="csvFile" type="file" accept=".csv">
+    <p id="importMessage"></p>
+  </div>
+
+  <div class="panel">
+    <h3>Create Flashcard</h3>
+
+    <form id="cardForm">
+      <label>Deck</label>
+      <select id="cardDeck" required></select>
+
+      <label>Question</label>
+      <input id="questionInput" maxlength="500" required>
+
+      <label>Answer</label>
+      <textarea id="answerInput" maxlength="2000"
+                required></textarea>
+
+      <button class="btn">Add Flashcard</button>
+      <span id="cardMessage"></span>
+    </form>
+  </div>
+</section>
+
+<section id="reviewView" class="view hidden">
+
+  <h2>Today's Review</h2>
+  <p id="reviewProgress">0 cards due</p>
+
+  <div id="reviewEmpty" class="panel">
+    <h3>You're all caught up! 🌱</h3>
+    <p>No cards are due right now.</p>
+  </div>
+
+  <div id="reviewArea" class="review-area hidden">
+
+    <p id="reviewDeckName"></p>
+
+    <div id="flashcard" class="flashcard"
+         tabindex="0" role="button">
+
+      <div class="flashcard-inner">
+
+        <div class="flashcard-face flashcard-front">
+          <span>QUESTION</span>
+          <p id="flashQuestion"></p>
+          <small>Click to flip</small>
+        </div>
+
+        <div class="flashcard-face flashcard-back">
+          <span>ANSWER</span>
+          <p id="flashAnswer"></p>
+          <small>Rate your memory</small>
+        </div>
+
+      </div>
+    </div>
+
+    <div id="ratingControls" class="rating-controls hidden">
+      <p>How well did you remember?</p>
+      <button class="rate" data-rating="1">Again</button>
+      <button class="rate" data-rating="3">Hard</button>
+      <button class="rate" data-rating="4">Good</button>
+      <button class="rate" data-rating="5">Easy</button>
+    </div>
+
+    <p id="reviewMessage"></p>
+  </div>
+</section>
+
+<section id="progressView" class="view hidden">
+  <h2>Progress Dashboard</h2>
+
+  <div class="panel">
+    <h3>Memory Retention Curve</h3>
+    <canvas id="retentionCanvas"
+            width="620" height="260"></canvas>
+  </div>
+
+  <div class="panel">
+    <h3>Leaderboard</h3>
+    <ol id="leaderboard"></ol>
+    <small>Other entries are sample data.</small>
+  </div>
+
+  <div class="panel">
+    <h3>Study Tips</h3>
+    <ul>
+      <li>Answer before flipping the card.</li>
+      <li>Use Again when you cannot recall.</li>
+      <li>Review due cards regularly.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  RecallRocket - MemoryMint Marathon
+</footer>
+
+</main>
+
+<dialog id="deckDialog">
+  <form method="dialog">
+    <h3 id="dialogTitle">Delete deck?</h3>
+    <p id="dialogText"></p>
+    <button value="cancel">Close</button>
+    <button id="confirmDeleteBtn" value="confirm">
+      Delete deck
+    </button>
+  </form>
+</dialog>
+
+</body>
+</html>
